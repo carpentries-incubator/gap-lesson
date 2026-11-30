@@ -2155,7 +2155,7 @@ effort.</li>
 </div>
 </div></section><section id="aio-05-small-groups"><p>Content from <a href="05-small-groups.html">Small groups search</a></p>
 <hr>
-<p>Last updated on 2024-08-28 |
+<p>Last updated on 2026-11-30 |
 
         <a href="https://github.com/carpentries-incubator/gap-lesson/edit/main/episodes/05-small-groups.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 55 minutes</p>
@@ -2228,7 +2228,7 @@ gap&gt; SmallGroupsInformation(64);
 
 gap&gt; G:=SmallGroup(64,2);
 &lt;pc group of size 64 with 6 generators&gt;
-gap&gt; AllSmallGroups(Size,64,NilpotencyClassOfGroup,5);
+gap&gt; AllSmallGroups(Size, 64, NilpotencyClassOfGroup, 5);
 [ &lt;pc group of size 64 with 6 generators&gt;, &lt;pc group of size 64 with 6 generators&gt;,
   &lt;pc group of size 64 with 6 generators&gt; ]
 gap&gt; List(last,IdGroup);
@@ -2635,19 +2635,19 @@ controlled by switching the info level for
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="output" tabindex="0"><code>gap&gt; TestOneOrderVariadic(IsIntegerAverageOrder,24);
+<pre class="output" tabindex="0"><code>gap&gt; TestOneOrderVariadic(TestOneGroup,24);
 fail
 gap&gt; SetInfoLevel( InfoSmallGroupsSearch, 1 );
-gap&gt; TestOneOrderVariadic(IsIntegerAverageOrder,24);
+gap&gt; TestOneOrderVariadic(TestOneGroup,24);
 #I  Checking groups 1 ... 15 of order 24
 #I  Search completed - no counterexample discovered
 fail
-gap&gt; TestOneOrderVariadic(IsIntegerAverageOrder,357);
+gap&gt; TestOneOrderVariadic(TestOneGroup,357);
 #I  Checking groups 1 ... 2 of order 357
 #I  Discovered counterexample: SmallGroup( 357, 1 )
 [ 357, 1 ]
 gap&gt; SetInfoLevel( InfoSmallGroupsSearch, 0);
-gap&gt; TestOneOrderVariadic(IsIntegerAverageOrder,357);
+gap&gt; TestOneOrderVariadic(TestOneGroup,357);
 [ 357, 1 ]</code></pre>
 </div>
 <p>Of course, this now introduces some complication for the test file,
@@ -2665,7 +2665,7 @@ gap&gt; SetInfoLevel( InfoSmallGroupsSearch, 0);
 gap&gt; res:=[];;
 gap&gt; for n in [1..360] do
 &gt;      if not IsPrimePowerInt(n) then
-&gt;        t := TestOneOrderVariadic( IsIntegerAverageOrder,n,1,NrSmallGroups(n) );
+&gt;        t := TestOneOrderVariadic( TestOneGroup, n, 1, NrSmallGroups(n) );
 &gt;        if t &lt;&gt; fail then
 &gt;          Add(res,t);
 &gt;        fi;
