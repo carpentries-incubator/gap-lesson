@@ -56,7 +56,7 @@ gap> SmallGroupsInformation(64);
 
 gap> G:=SmallGroup(64,2);
 <pc group of size 64 with 6 generators>
-gap> AllSmallGroups(Size,64,NilpotencyClassOfGroup,5);
+gap> AllSmallGroups(Size, 64, NilpotencyClassOfGroup, 5);
 [ <pc group of size 64 with 6 generators>, <pc group of size 64 with 6 generators>,
   <pc group of size 64 with 6 generators> ]
 gap> List(last,IdGroup);
@@ -457,7 +457,7 @@ gap> SetInfoLevel( InfoSmallGroupsSearch, 0);
 gap> res:=[];;
 gap> for n in [1..360] do
 >      if not IsPrimePowerInt(n) then
->        t := TestOneOrderVariadic( TestOneGroup,n,1,NrSmallGroups(n) );
+>        t := TestOneOrderVariadic( TestOneGroup, n, 1, NrSmallGroups(n) );
 >        if t <> fail then
 >          Add(res,t);
 >        fi;
