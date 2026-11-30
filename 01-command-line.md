@@ -620,7 +620,7 @@ false
 - Use `?` and `??` to view help pages.
 - Set the default help format to HTML using `SetHelpViewer`.
 - Use the `LogTo` function to save all GAP input and output into a text file.
-- If calculation takes too long, press <Control>\-C to interrupt it.
+- If calculation takes too long, press <kbd>Ctrl</kbd>\+<kbd>C</kbd> to interrupt it.
 - Read 'A First Session with GAP' from the GAP Tutorial.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
