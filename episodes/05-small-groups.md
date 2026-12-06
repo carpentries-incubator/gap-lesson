@@ -373,6 +373,8 @@ the code below:
 TestOneOrderVariadic := function(f,n,r...)
 local n1, n2, i;
 
+# check number of arguments and their types
+
 if not Length(r) in [0..2] then
   Error("The number of arguments must be 2,3 or 4\n" );
 fi;
@@ -385,15 +387,21 @@ if not IsPosInt( n ) then
   Error("The second argument must be a positive integer\n" );
 fi;
 
+# if the 3rd argument is specified, it must be not greater than
+# the number of groups of order n
 if IsBound(r[1]) then
   n1:=r[1];
   if not n1 in [1..NrSmallGroups(n)] then
     Error("The 3rd argument, if present, must belong to ", [1..NrSmallGroups(n)], "\n" );
   fi;
 else
+  # the default value, if the 3rd argument is not specified
   n1:=1;
 fi;
 
+# if the 4th argument is specified, it must be not greater than
+# the number of groups of order n, and must not be smaller than
+# the 3rd argument
 if IsBound(r[2]) then
   n2:=r[2];
   if not n2 in [1..NrSmallGroups(n)] then
@@ -402,11 +410,15 @@ if IsBound(r[2]) then
     Error("The 4th argument, if present, must be greater or equal to the 3rd \n" );
   fi;
 else
+  # the default value, if the 4th argument is not specified
   n2:=NrSmallGroups(n);
 fi;
 
+# now all parameters are determined, and we can start the search
+
 Info( InfoSmallGroupsSearch, 1,
       "Checking groups ", n1, " ... ", n2, " of order ", n );
+
 for i in [n1..n2] do
   if InfoLevel( InfoSmallGroupsSearch ) > 1 then
     Print(i, "/", NrSmallGroups(n), "\r");
@@ -417,14 +429,16 @@ for i in [n1..n2] do
     return [n,i];
   fi;
 od;
+
 Info( InfoSmallGroupsSearch, 1,
       "Search completed - no counterexample discovered" );
+
 return fail;
 end;
 ```
 
-The following example demonstrates how the output may now be controlled
-by switching the info level for `InfoSmallGroupsSearch`:
+The following example demonstrates how the output verbosity may now be controlled
+by switching the Info level for `InfoSmallGroupsSearch`:
 
 ```output
 gap> TestOneOrderVariadic(TestOneGroup,24);
