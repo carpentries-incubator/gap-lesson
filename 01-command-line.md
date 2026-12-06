@@ -74,6 +74,19 @@ To stop logging, you can call `LogTo` without arguments, as in `LogTo();`,
 or leave GAP. Note that `LogTo` blanks the file before starting, if it
 already exists!
 
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## How to find this file?
+
+- The file `gap-intro.log` was created in the current directory.
+- On Linux and macOS this should be the directory from which you have
+  started GAP in the terminal. If you have called `cd` before starting
+  GAP, it will your home directory.
+- On Windows, GAP starts with setting up its current directory to your
+  `Documents` directory, i.e. `C:/Users/username/Documents`.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 It can be useful to leave some comments in the log file in case you
 return to it in the future. A comment in GAP starts with the symbol `#` and
 continues to the end of the line. You can enter the following after the
@@ -345,6 +358,18 @@ SetHelpViewer("browser");
 ```
 
 After that, invoke the help again, and see the difference!
+
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## What if this does not work?
+
+- It may happen that `SetHelpViewer("browser");` does not work on some systems
+- You can try to specify the browser explicitly, e.g. with `SetHelpViewer("firefox");`
+- See `?SetHelpViewer` in GAP for other possible arguments, depending on your operating
+  system and additional software available
+- If nothing helps, call `SetHelpViewer("screen");` to return to the default setting
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Let's now copy the following input from the first example of the GAP Reference
 manual chapter on groups. It shows how to create permutations, and assign values
