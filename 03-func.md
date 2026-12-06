@@ -158,7 +158,7 @@ reusable for calculations in future sessions.
 subdirectory in your home directory, create a new subdirectory called
 `avgord`. Thus, on Linux and macOS this should result in the equivalent
 of `/Users/username/Documents/avgord`, and on Windows the path should
-look like `C:/Users/username/Documents/avgord"`.
+look like `C:/Users/username/Documents/avgord`.
 
 2. In GAP, set your current directory to the newly created `avgord`:
 
