@@ -47,25 +47,13 @@ Learners only need to understand the concepts of files and directories
 
 ## Getting ready
 
-1. In your home directory, create a new directory called `avgord`.
-2. Start GAP:
+Start GAP:
 
-- on Linux and macOS, open the terminal and call `path-to-your-gap-installation/gap-4.X.Y/gap`
-  (edit the path as necessary);
+- on Linux and macOS, open the terminal. First call `cd` to make sure
+  that your current directory is your home directory. Then call
+  `path-to-your-gap-installation/gap-4.X.Y/gap` (edit the path as necessary);
 - on Windows, start GAP using the Start menu or a desktop shortcut
   created after GAP installation.
-
-3. Set your current directory to `avgord`:
-
-- on Linux and macOS, call `ChangeDirectoryCurrent("/Users/username/avgord");`
-  (edit the path as necessary; remember to type the full path to your home
-  directory instead of `~`).
-- on Windows, call `ChangeDirectoryCurrent("C:/Users/username/avgord");`
-  (edit the path as necessary; remember to use `/` instead of `\`);
-
-4. Verify that your current directory is set up properly: call `DirectoryCurrent();`
-  and check that the path in the output points to the `avgord` directory.
-  
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 

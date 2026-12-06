@@ -150,9 +150,32 @@ Thus, we may now create new groups and reuse `AvgOrdOfGroup` to calculate the av
 order of their elements in the same GAP session. Our next goal is to make it
 reusable for calculations in future sessions.
 
-Using a text editor (for example, the one that you may have used for previous
-Software Carpentry lessons), create a text file called `avgord.g` containing
-the following function code and comments (a good chance to practise using them!):
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## Setting up the project directory
+
+1. Using the terminal or the graphical file explorer, in the `Documents`
+subdirectory in your home directory, create a new subdirectory called
+`avgord`. Thus, on Linux and macOS this should result in the equivalent
+of `/Users/username/Documents/avgord`, and on Windows the path should
+look like `C:/Users/username/Documents/avgord"`.
+
+2. In GAP, set your current directory to the newly created `avgord`:
+
+- on Linux and macOS, call `ChangeDirectoryCurrent("/Users/username/Documents/avgord");`
+  (edit the path as necessary; remember to type the full path to your home
+  directory instead of `~`).
+- on Windows, call `ChangeDirectoryCurrent("C:/Users/username/Documents/avgord");`
+  (edit the path as necessary; remember to use `/` instead of `\`);
+
+3. Verify that your current directory is set up properly in GAP: call `DirectoryCurrent();`
+  and check that the path in the output points to the `avgord` directory.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Next, using a text editor (for example, the one that you may have used for previous
+Software Carpentry lessons), create in the `avgord` directory a text file called `avgord.g` containing
+the following function code and comments (this is a good opportunity to try using comments!):
 
 ```gap
 #####################################################################
@@ -196,7 +219,9 @@ not in any function at line 2 of *stdin*
 ```
 
 To be available, it should first be loaded using the function `Read`. Below
-we assume that the file is in the current directory, so no path is needed.
+we assume that the file is in the current directory, what we should have
+ensured previously calling `ChangeDirectoryCurrent`, so no full path to
+the file is needed.
 
 ```gap
 Read("avgord.g");
