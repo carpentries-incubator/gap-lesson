@@ -346,6 +346,18 @@ SetHelpViewer("browser");
 
 After that, invoke the help again, and see the difference!
 
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## What if this does not work?
+
+- It may happen that `SetHelpViewer("browser");` does not work on some systems
+- You can try to specify the browser explicitly, e.g. with `SetHelpViewer("firefox");`
+- See `?SetHelpViewer` in GAP for other possible arguments, depending on your operating
+  system and additional software available
+- If nothing helps, call `SetHelpViewer("screen");` to return to the default setting
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 Let's now copy the following input from the first example of the GAP Reference
 manual chapter on groups. It shows how to create permutations, and assign values
 to variables. This is `Reference: Groups`. You can select it by typing `?11`, where
