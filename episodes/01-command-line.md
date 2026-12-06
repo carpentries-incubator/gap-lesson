@@ -74,6 +74,19 @@ To stop logging, you can call `LogTo` without arguments, as in `LogTo();`,
 or leave GAP. Note that `LogTo` blanks the file before starting, if it
 already exists!
 
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## How to find this file?
+
+- The file `gap-intro.log` was created in the current directory.
+- On Linux and macOS this should be the directory from which you have
+  started GAP in the terminal. If you have called `cd` before starting
+  GAP, it will your home directory.
+- On Windows, GAP starts with setting up its current directory to your
+  `Documents` directory, i.e. `C:/Users/username/Documents`.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 It can be useful to leave some comments in the log file in case you
 return to it in the future. A comment in GAP starts with the symbol `#` and
 continues to the end of the line. You can enter the following after the
