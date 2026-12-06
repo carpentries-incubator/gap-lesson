@@ -382,7 +382,7 @@
         
 <section id="aio-01-command-line"><p>Content from <a href="01-command-line.html">First session with GAP</a></p>
 <hr>
-<p>Last updated on 2026-11-30 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/carpentries-incubator/gap-lesson/edit/main/episodes/01-command-line.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 40 minutes</p>
@@ -476,6 +476,27 @@ that appears on your terminal. To stop logging, you can call
 <code>LogTo</code> without arguments, as in <code>LogTo();</code>, or
 leave GAP. Note that <code>LogTo</code> blanks the file before starting,
 if it already exists!</p>
+<div id="how-to-find-this-file" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="how-to-find-this-file" class="callout-inner">
+<h3 class="callout-title">How to find this file?</h3>
+<div class="callout-content">
+<ul>
+<li>The file <code>gap-intro.log</code> was created in the current
+directory.</li>
+<li>On Linux and macOS this should be the directory from which you have
+started GAP in the terminal. If you have called <code>cd</code> before
+starting GAP, it will your home directory.</li>
+<li>On Windows, GAP starts with setting up its current directory to your
+<code>Documents</code> directory,
+i.e. <code>C:/Users/username/Documents</code>.</li>
+</ul>
+</div>
+</div>
+</div>
 <p>It can be useful to leave some comments in the log file in case you
 return to it in the future. A comment in GAP starts with the symbol
 <code>#</code> and continues to the end of the line. You can enter the
@@ -777,6 +798,29 @@ make this setting permanent):</p>
 <pre class="sourceCode gap" tabindex="0"><code class="sourceCode gap"><span id="cb33-1"><a href="#cb33-1" tabindex="-1" aria-label="code-block-33-1"></a><span class="bu">SetHelpViewer</span>(<span class="st">"browser"</span>)<span class="op">;</span></span></code></pre>
 </div>
 <p>After that, invoke the help again, and see the difference!</p>
+<div id="what-if-this-does-not-work" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="what-if-this-does-not-work" class="callout-inner">
+<h3 class="callout-title">What if this does not work?</h3>
+<div class="callout-content">
+<ul>
+<li>It may happen that <code>SetHelpViewer("browser");</code> does not
+work on some systems</li>
+<li>You can try to specify the browser explicitly, e.g. with
+<code>SetHelpViewer("firefox");</code>
+</li>
+<li>See <code>?SetHelpViewer</code> in GAP for other possible arguments,
+depending on your operating system and additional software
+available</li>
+<li>If nothing helps, call <code>SetHelpViewer("screen");</code> to
+return to the default setting</li>
+</ul>
+</div>
+</div>
+</div>
 <p>Let’s now copy the following input from the first example of the GAP
 Reference manual chapter on groups. It shows how to create permutations,
 and assign values to variables. This is <code>Reference: Groups</code>.
@@ -1396,7 +1440,7 @@ related data.</li>
 </div>
 </div></section><section id="aio-03-func"><p>Content from <a href="03-func.html">Functions in GAP</a></p>
 <hr>
-<p>Last updated on 2024-08-28 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/carpentries-incubator/gap-lesson/edit/main/episodes/03-func.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 55 minutes</p>
@@ -1583,10 +1627,48 @@ command.</p>
 <code>AvgOrdOfGroup</code> to calculate the average order of their
 elements in the same GAP session. Our next goal is to make it reusable
 for calculations in future sessions.</p>
-<p>Using a text editor (for example, the one that you may have used for
-previous Software Carpentry lessons), create a text file called
-<code>avgord.g</code> containing the following function code and
-comments (a good chance to practise using them!):</p>
+<div id="setting-up-the-project-directory" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="setting-up-the-project-directory" class="callout-inner">
+<h3 class="callout-title">Setting up the project directory</h3>
+<div class="callout-content">
+<ol style="list-style-type: decimal">
+<li><p>Using the terminal or the graphical file explorer, in the
+<code>Documents</code> subdirectory in your home directory, create a new
+subdirectory called <code>avgord</code>. Thus, on Linux and macOS this
+should result in the equivalent of
+<code>/Users/username/Documents/avgord</code>, and on Windows the path
+should look like
+<code>C:/Users/username/Documents/avgord"</code>.</p></li>
+<li><p>In GAP, set your current directory to the newly created
+<code>avgord</code>:</p></li>
+</ol>
+<ul>
+<li>on Linux and macOS, call
+<code>ChangeDirectoryCurrent("/Users/username/Documents/avgord");</code>
+(edit the path as necessary; remember to type the full path to your home
+directory instead of <code>~</code>).</li>
+<li>on Windows, call
+<code>ChangeDirectoryCurrent("C:/Users/username/Documents/avgord");</code>
+(edit the path as necessary; remember to use <code>/</code> instead of
+<code>\</code>);</li>
+</ul>
+<ol start="3" style="list-style-type: decimal">
+<li>Verify that your current directory is set up properly in GAP: call
+<code>DirectoryCurrent();</code> and check that the path in the output
+points to the <code>avgord</code> directory.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>Next, using a text editor (for example, the one that you may have
+used for previous Software Carpentry lessons), create in the
+<code>avgord</code> directory a text file called <code>avgord.g</code>
+containing the following function code and comments (this is a good
+opportunity to try using comments!):</p>
 <div class="codewrapper sourceCode" id="cb17">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -1634,7 +1716,9 @@ not in any function at line 2 of *stdin*</code></pre>
 </div>
 <p>To be available, it should first be loaded using the function
 <code>Read</code>. Below we assume that the file is in the current
-directory, so no path is needed.</p>
+directory, what we should have ensured previously calling
+<code>ChangeDirectoryCurrent</code>, so no full path to the file is
+needed.</p>
 <div class="codewrapper sourceCode" id="cb22">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -2155,7 +2239,7 @@ effort.</li>
 </div>
 </div></section><section id="aio-05-small-groups"><p>Content from <a href="05-small-groups.html">Small groups search</a></p>
 <hr>
-<p>Last updated on 2026-11-30 |
+<p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/carpentries-incubator/gap-lesson/edit/main/episodes/05-small-groups.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 55 minutes</p>
@@ -2580,57 +2664,71 @@ actual calls of <code>Info</code> in the code below:</p>
 <pre class="sourceCode gap" tabindex="0"><code class="sourceCode gap"><span id="cb31-1"><a href="#cb31-1" tabindex="-1" aria-label="code-block-31-1"></a><span class="va">TestOneOrderVariadic</span> <span class="op">:=</span> <span class="fu">function</span>(<span class="va">f</span><span class="op">,</span><span class="va">n</span><span class="op">,</span><span class="va">r</span><span class="op">..</span>.)</span>
 <span id="cb31-2"><a href="#cb31-2" tabindex="-1" aria-label="code-block-31-2"></a><span class="ex">local</span> <span class="va">n1</span><span class="op">,</span> <span class="va">n2</span><span class="op">,</span> <span class="va">i</span><span class="op">;</span></span>
 <span id="cb31-3"><a href="#cb31-3" tabindex="-1" aria-label="code-block-31-3"></a></span>
-<span id="cb31-4"><a href="#cb31-4" tabindex="-1" aria-label="code-block-31-4"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">Length</span>(<span class="va">r</span>) <span class="ex">in</span> [<span class="fl">0</span><span class="op">..</span><span class="fl">2</span>] <span class="cf">then</span></span>
-<span id="cb31-5"><a href="#cb31-5" tabindex="-1" aria-label="code-block-31-5"></a>  <span class="bu">Error</span>(<span class="st">"The number of arguments must be 2,3 or 4\n"</span> )<span class="op">;</span></span>
-<span id="cb31-6"><a href="#cb31-6" tabindex="-1" aria-label="code-block-31-6"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-7"><a href="#cb31-7" tabindex="-1" aria-label="code-block-31-7"></a></span>
-<span id="cb31-8"><a href="#cb31-8" tabindex="-1" aria-label="code-block-31-8"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsFunction</span>( <span class="va">f</span> ) <span class="cf">then</span></span>
-<span id="cb31-9"><a href="#cb31-9" tabindex="-1" aria-label="code-block-31-9"></a>  <span class="bu">Error</span>(<span class="st">"The first argument must be a function\n"</span> )<span class="op">;</span></span>
-<span id="cb31-10"><a href="#cb31-10" tabindex="-1" aria-label="code-block-31-10"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-11"><a href="#cb31-11" tabindex="-1" aria-label="code-block-31-11"></a></span>
-<span id="cb31-12"><a href="#cb31-12" tabindex="-1" aria-label="code-block-31-12"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsPosInt</span>( <span class="va">n</span> ) <span class="cf">then</span></span>
-<span id="cb31-13"><a href="#cb31-13" tabindex="-1" aria-label="code-block-31-13"></a>  <span class="bu">Error</span>(<span class="st">"The second argument must be a positive integer\n"</span> )<span class="op">;</span></span>
-<span id="cb31-14"><a href="#cb31-14" tabindex="-1" aria-label="code-block-31-14"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-15"><a href="#cb31-15" tabindex="-1" aria-label="code-block-31-15"></a></span>
-<span id="cb31-16"><a href="#cb31-16" tabindex="-1" aria-label="code-block-31-16"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">1</span>]) <span class="cf">then</span></span>
-<span id="cb31-17"><a href="#cb31-17" tabindex="-1" aria-label="code-block-31-17"></a>  <span class="va">n1</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">1</span>]<span class="op">;</span></span>
-<span id="cb31-18"><a href="#cb31-18" tabindex="-1" aria-label="code-block-31-18"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n1</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
-<span id="cb31-19"><a href="#cb31-19" tabindex="-1" aria-label="code-block-31-19"></a>    <span class="bu">Error</span>(<span class="st">"The 3rd argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
-<span id="cb31-20"><a href="#cb31-20" tabindex="-1" aria-label="code-block-31-20"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-21"><a href="#cb31-21" tabindex="-1" aria-label="code-block-31-21"></a><span class="cf">else</span></span>
-<span id="cb31-22"><a href="#cb31-22" tabindex="-1" aria-label="code-block-31-22"></a>  <span class="va">n1</span><span class="op">:=</span><span class="fl">1</span><span class="op">;</span></span>
-<span id="cb31-23"><a href="#cb31-23" tabindex="-1" aria-label="code-block-31-23"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-24"><a href="#cb31-24" tabindex="-1" aria-label="code-block-31-24"></a></span>
-<span id="cb31-25"><a href="#cb31-25" tabindex="-1" aria-label="code-block-31-25"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">2</span>]) <span class="cf">then</span></span>
-<span id="cb31-26"><a href="#cb31-26" tabindex="-1" aria-label="code-block-31-26"></a>  <span class="va">n2</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">2</span>]<span class="op">;</span></span>
-<span id="cb31-27"><a href="#cb31-27" tabindex="-1" aria-label="code-block-31-27"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n2</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
-<span id="cb31-28"><a href="#cb31-28" tabindex="-1" aria-label="code-block-31-28"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
-<span id="cb31-29"><a href="#cb31-29" tabindex="-1" aria-label="code-block-31-29"></a>  <span class="cf">elif</span> <span class="va">n2</span> <span class="op">&lt;</span> <span class="va">n1</span> <span class="cf">then</span></span>
-<span id="cb31-30"><a href="#cb31-30" tabindex="-1" aria-label="code-block-31-30"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must be greater or equal to the 3rd \n"</span> )<span class="op">;</span></span>
-<span id="cb31-31"><a href="#cb31-31" tabindex="-1" aria-label="code-block-31-31"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-32"><a href="#cb31-32" tabindex="-1" aria-label="code-block-31-32"></a><span class="cf">else</span></span>
-<span id="cb31-33"><a href="#cb31-33" tabindex="-1" aria-label="code-block-31-33"></a>  <span class="va">n2</span><span class="op">:=</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">;</span></span>
-<span id="cb31-34"><a href="#cb31-34" tabindex="-1" aria-label="code-block-31-34"></a><span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-35"><a href="#cb31-35" tabindex="-1" aria-label="code-block-31-35"></a></span>
-<span id="cb31-36"><a href="#cb31-36" tabindex="-1" aria-label="code-block-31-36"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
-<span id="cb31-37"><a href="#cb31-37" tabindex="-1" aria-label="code-block-31-37"></a>      <span class="st">"Checking groups "</span><span class="op">,</span> <span class="va">n1</span><span class="op">,</span> <span class="st">" ... "</span><span class="op">,</span> <span class="va">n2</span><span class="op">,</span> <span class="st">" of order "</span><span class="op">,</span> <span class="va">n</span> )<span class="op">;</span></span>
-<span id="cb31-38"><a href="#cb31-38" tabindex="-1" aria-label="code-block-31-38"></a><span class="cf">for</span> <span class="va">i</span> <span class="ex">in</span> [<span class="va">n1</span><span class="op">..</span><span class="va">n2</span>] <span class="cf">do</span></span>
-<span id="cb31-39"><a href="#cb31-39" tabindex="-1" aria-label="code-block-31-39"></a>  <span class="cf">if</span> <span class="bu">InfoLevel</span>( <span class="va">InfoSmallGroupsSearch</span> ) <span class="op">&gt;</span> <span class="fl">1</span> <span class="cf">then</span></span>
-<span id="cb31-40"><a href="#cb31-40" tabindex="-1" aria-label="code-block-31-40"></a>    <span class="bu">Print</span>(<span class="va">i</span><span class="op">,</span> <span class="st">"/"</span><span class="op">,</span> <span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">,</span> <span class="st">"\r"</span>)<span class="op">;</span></span>
-<span id="cb31-41"><a href="#cb31-41" tabindex="-1" aria-label="code-block-31-41"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-42"><a href="#cb31-42" tabindex="-1" aria-label="code-block-31-42"></a>  <span class="cf">if</span> <span class="va">f</span>(<span class="bu">SmallGroup</span>(<span class="va">n</span><span class="op">,</span><span class="va">i</span>)) <span class="cf">then</span></span>
-<span id="cb31-43"><a href="#cb31-43" tabindex="-1" aria-label="code-block-31-43"></a>    <span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
-<span id="cb31-44"><a href="#cb31-44" tabindex="-1" aria-label="code-block-31-44"></a>          <span class="st">"Discovered counterexample: SmallGroup( "</span><span class="op">,</span> <span class="va">n</span><span class="op">,</span> <span class="st">", "</span><span class="op">,</span> <span class="va">i</span><span class="op">,</span> <span class="st">" )"</span> )<span class="op">;</span></span>
-<span id="cb31-45"><a href="#cb31-45" tabindex="-1" aria-label="code-block-31-45"></a>    <span class="ex">return</span> [<span class="va">n</span><span class="op">,</span><span class="va">i</span>]<span class="op">;</span></span>
-<span id="cb31-46"><a href="#cb31-46" tabindex="-1" aria-label="code-block-31-46"></a>  <span class="cf">fi</span><span class="op">;</span></span>
-<span id="cb31-47"><a href="#cb31-47" tabindex="-1" aria-label="code-block-31-47"></a><span class="cf">od</span><span class="op">;</span></span>
-<span id="cb31-48"><a href="#cb31-48" tabindex="-1" aria-label="code-block-31-48"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
-<span id="cb31-49"><a href="#cb31-49" tabindex="-1" aria-label="code-block-31-49"></a>      <span class="st">"Search completed - no counterexample discovered"</span> )<span class="op">;</span></span>
-<span id="cb31-50"><a href="#cb31-50" tabindex="-1" aria-label="code-block-31-50"></a><span class="ex">return</span> <span class="cn">fail</span><span class="op">;</span></span>
-<span id="cb31-51"><a href="#cb31-51" tabindex="-1" aria-label="code-block-31-51"></a><span class="fu">end</span><span class="op">;</span></span></code></pre>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1" aria-label="code-block-31-4"></a>#<span class="co"> check number of arguments and their types</span></span>
+<span id="cb31-5"><a href="#cb31-5" tabindex="-1" aria-label="code-block-31-5"></a></span>
+<span id="cb31-6"><a href="#cb31-6" tabindex="-1" aria-label="code-block-31-6"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">Length</span>(<span class="va">r</span>) <span class="ex">in</span> [<span class="fl">0</span><span class="op">..</span><span class="fl">2</span>] <span class="cf">then</span></span>
+<span id="cb31-7"><a href="#cb31-7" tabindex="-1" aria-label="code-block-31-7"></a>  <span class="bu">Error</span>(<span class="st">"The number of arguments must be 2,3 or 4\n"</span> )<span class="op">;</span></span>
+<span id="cb31-8"><a href="#cb31-8" tabindex="-1" aria-label="code-block-31-8"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-9"><a href="#cb31-9" tabindex="-1" aria-label="code-block-31-9"></a></span>
+<span id="cb31-10"><a href="#cb31-10" tabindex="-1" aria-label="code-block-31-10"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsFunction</span>( <span class="va">f</span> ) <span class="cf">then</span></span>
+<span id="cb31-11"><a href="#cb31-11" tabindex="-1" aria-label="code-block-31-11"></a>  <span class="bu">Error</span>(<span class="st">"The first argument must be a function\n"</span> )<span class="op">;</span></span>
+<span id="cb31-12"><a href="#cb31-12" tabindex="-1" aria-label="code-block-31-12"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-13"><a href="#cb31-13" tabindex="-1" aria-label="code-block-31-13"></a></span>
+<span id="cb31-14"><a href="#cb31-14" tabindex="-1" aria-label="code-block-31-14"></a><span class="cf">if</span> <span class="cn">not</span> <span class="bu">IsPosInt</span>( <span class="va">n</span> ) <span class="cf">then</span></span>
+<span id="cb31-15"><a href="#cb31-15" tabindex="-1" aria-label="code-block-31-15"></a>  <span class="bu">Error</span>(<span class="st">"The second argument must be a positive integer\n"</span> )<span class="op">;</span></span>
+<span id="cb31-16"><a href="#cb31-16" tabindex="-1" aria-label="code-block-31-16"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-17"><a href="#cb31-17" tabindex="-1" aria-label="code-block-31-17"></a></span>
+<span id="cb31-18"><a href="#cb31-18" tabindex="-1" aria-label="code-block-31-18"></a>#<span class="co"> if the 3rd argument is specified, it must be not greater than</span></span>
+<span id="cb31-19"><a href="#cb31-19" tabindex="-1" aria-label="code-block-31-19"></a>#<span class="co"> the number of groups of order n</span></span>
+<span id="cb31-20"><a href="#cb31-20" tabindex="-1" aria-label="code-block-31-20"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">1</span>]) <span class="cf">then</span></span>
+<span id="cb31-21"><a href="#cb31-21" tabindex="-1" aria-label="code-block-31-21"></a>  <span class="va">n1</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">1</span>]<span class="op">;</span></span>
+<span id="cb31-22"><a href="#cb31-22" tabindex="-1" aria-label="code-block-31-22"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n1</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
+<span id="cb31-23"><a href="#cb31-23" tabindex="-1" aria-label="code-block-31-23"></a>    <span class="bu">Error</span>(<span class="st">"The 3rd argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
+<span id="cb31-24"><a href="#cb31-24" tabindex="-1" aria-label="code-block-31-24"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-25"><a href="#cb31-25" tabindex="-1" aria-label="code-block-31-25"></a><span class="cf">else</span></span>
+<span id="cb31-26"><a href="#cb31-26" tabindex="-1" aria-label="code-block-31-26"></a>  #<span class="co"> the default value, if the 3rd argument is not specified</span></span>
+<span id="cb31-27"><a href="#cb31-27" tabindex="-1" aria-label="code-block-31-27"></a>  <span class="va">n1</span><span class="op">:=</span><span class="fl">1</span><span class="op">;</span></span>
+<span id="cb31-28"><a href="#cb31-28" tabindex="-1" aria-label="code-block-31-28"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-29"><a href="#cb31-29" tabindex="-1" aria-label="code-block-31-29"></a></span>
+<span id="cb31-30"><a href="#cb31-30" tabindex="-1" aria-label="code-block-31-30"></a>#<span class="co"> if the 4th argument is specified, it must be not greater than</span></span>
+<span id="cb31-31"><a href="#cb31-31" tabindex="-1" aria-label="code-block-31-31"></a>#<span class="co"> the number of groups of order n, and must not be smaller than</span></span>
+<span id="cb31-32"><a href="#cb31-32" tabindex="-1" aria-label="code-block-31-32"></a>#<span class="co"> the 3rd argument</span></span>
+<span id="cb31-33"><a href="#cb31-33" tabindex="-1" aria-label="code-block-31-33"></a><span class="cf">if</span> <span class="bu">IsBound</span>(<span class="va">r</span>[<span class="fl">2</span>]) <span class="cf">then</span></span>
+<span id="cb31-34"><a href="#cb31-34" tabindex="-1" aria-label="code-block-31-34"></a>  <span class="va">n2</span><span class="op">:=</span><span class="va">r</span>[<span class="fl">2</span>]<span class="op">;</span></span>
+<span id="cb31-35"><a href="#cb31-35" tabindex="-1" aria-label="code-block-31-35"></a>  <span class="cf">if</span> <span class="cn">not</span> <span class="va">n2</span> <span class="ex">in</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)] <span class="cf">then</span></span>
+<span id="cb31-36"><a href="#cb31-36" tabindex="-1" aria-label="code-block-31-36"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must belong to "</span><span class="op">,</span> [<span class="fl">1</span><span class="op">..</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)]<span class="op">,</span> <span class="st">"\n"</span> )<span class="op">;</span></span>
+<span id="cb31-37"><a href="#cb31-37" tabindex="-1" aria-label="code-block-31-37"></a>  <span class="cf">elif</span> <span class="va">n2</span> <span class="op">&lt;</span> <span class="va">n1</span> <span class="cf">then</span></span>
+<span id="cb31-38"><a href="#cb31-38" tabindex="-1" aria-label="code-block-31-38"></a>    <span class="bu">Error</span>(<span class="st">"The 4th argument, if present, must be greater or equal to the 3rd \n"</span> )<span class="op">;</span></span>
+<span id="cb31-39"><a href="#cb31-39" tabindex="-1" aria-label="code-block-31-39"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-40"><a href="#cb31-40" tabindex="-1" aria-label="code-block-31-40"></a><span class="cf">else</span></span>
+<span id="cb31-41"><a href="#cb31-41" tabindex="-1" aria-label="code-block-31-41"></a>  #<span class="co"> the default value, if the 4th argument is not specified</span></span>
+<span id="cb31-42"><a href="#cb31-42" tabindex="-1" aria-label="code-block-31-42"></a>  <span class="va">n2</span><span class="op">:=</span><span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">;</span></span>
+<span id="cb31-43"><a href="#cb31-43" tabindex="-1" aria-label="code-block-31-43"></a><span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-44"><a href="#cb31-44" tabindex="-1" aria-label="code-block-31-44"></a></span>
+<span id="cb31-45"><a href="#cb31-45" tabindex="-1" aria-label="code-block-31-45"></a>#<span class="co"> now all parameters are determined, and we can start the search</span></span>
+<span id="cb31-46"><a href="#cb31-46" tabindex="-1" aria-label="code-block-31-46"></a></span>
+<span id="cb31-47"><a href="#cb31-47" tabindex="-1" aria-label="code-block-31-47"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
+<span id="cb31-48"><a href="#cb31-48" tabindex="-1" aria-label="code-block-31-48"></a>      <span class="st">"Checking groups "</span><span class="op">,</span> <span class="va">n1</span><span class="op">,</span> <span class="st">" ... "</span><span class="op">,</span> <span class="va">n2</span><span class="op">,</span> <span class="st">" of order "</span><span class="op">,</span> <span class="va">n</span> )<span class="op">;</span></span>
+<span id="cb31-49"><a href="#cb31-49" tabindex="-1" aria-label="code-block-31-49"></a></span>
+<span id="cb31-50"><a href="#cb31-50" tabindex="-1" aria-label="code-block-31-50"></a><span class="cf">for</span> <span class="va">i</span> <span class="ex">in</span> [<span class="va">n1</span><span class="op">..</span><span class="va">n2</span>] <span class="cf">do</span></span>
+<span id="cb31-51"><a href="#cb31-51" tabindex="-1" aria-label="code-block-31-51"></a>  <span class="cf">if</span> <span class="bu">InfoLevel</span>( <span class="va">InfoSmallGroupsSearch</span> ) <span class="op">&gt;</span> <span class="fl">1</span> <span class="cf">then</span></span>
+<span id="cb31-52"><a href="#cb31-52" tabindex="-1" aria-label="code-block-31-52"></a>    <span class="bu">Print</span>(<span class="va">i</span><span class="op">,</span> <span class="st">"/"</span><span class="op">,</span> <span class="bu">NrSmallGroups</span>(<span class="va">n</span>)<span class="op">,</span> <span class="st">"\r"</span>)<span class="op">;</span></span>
+<span id="cb31-53"><a href="#cb31-53" tabindex="-1" aria-label="code-block-31-53"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-54"><a href="#cb31-54" tabindex="-1" aria-label="code-block-31-54"></a>  <span class="cf">if</span> <span class="va">f</span>(<span class="bu">SmallGroup</span>(<span class="va">n</span><span class="op">,</span><span class="va">i</span>)) <span class="cf">then</span></span>
+<span id="cb31-55"><a href="#cb31-55" tabindex="-1" aria-label="code-block-31-55"></a>    <span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
+<span id="cb31-56"><a href="#cb31-56" tabindex="-1" aria-label="code-block-31-56"></a>          <span class="st">"Discovered counterexample: SmallGroup( "</span><span class="op">,</span> <span class="va">n</span><span class="op">,</span> <span class="st">", "</span><span class="op">,</span> <span class="va">i</span><span class="op">,</span> <span class="st">" )"</span> )<span class="op">;</span></span>
+<span id="cb31-57"><a href="#cb31-57" tabindex="-1" aria-label="code-block-31-57"></a>    <span class="ex">return</span> [<span class="va">n</span><span class="op">,</span><span class="va">i</span>]<span class="op">;</span></span>
+<span id="cb31-58"><a href="#cb31-58" tabindex="-1" aria-label="code-block-31-58"></a>  <span class="cf">fi</span><span class="op">;</span></span>
+<span id="cb31-59"><a href="#cb31-59" tabindex="-1" aria-label="code-block-31-59"></a><span class="cf">od</span><span class="op">;</span></span>
+<span id="cb31-60"><a href="#cb31-60" tabindex="-1" aria-label="code-block-31-60"></a></span>
+<span id="cb31-61"><a href="#cb31-61" tabindex="-1" aria-label="code-block-31-61"></a><span class="bu">Info</span>( <span class="va">InfoSmallGroupsSearch</span><span class="op">,</span> <span class="fl">1</span><span class="op">,</span></span>
+<span id="cb31-62"><a href="#cb31-62" tabindex="-1" aria-label="code-block-31-62"></a>      <span class="st">"Search completed - no counterexample discovered"</span> )<span class="op">;</span></span>
+<span id="cb31-63"><a href="#cb31-63" tabindex="-1" aria-label="code-block-31-63"></a></span>
+<span id="cb31-64"><a href="#cb31-64" tabindex="-1" aria-label="code-block-31-64"></a><span class="ex">return</span> <span class="cn">fail</span><span class="op">;</span></span>
+<span id="cb31-65"><a href="#cb31-65" tabindex="-1" aria-label="code-block-31-65"></a><span class="fu">end</span><span class="op">;</span></span></code></pre>
 </div>
-<p>The following example demonstrates how the output may now be
-controlled by switching the info level for
+<p>The following example demonstrates how the output verbosity may now
+be controlled by switching the Info level for
 <code>InfoSmallGroupsSearch</code>:</p>
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -3078,8 +3176,8 @@ tools helping to understand it.</li>
   "url": "https://carpentries-incubator.github.io/gap-lesson/instructor/aio.html",
   "identifier": "https://carpentries-incubator.github.io/gap-lesson/instructor/aio.html",
   "dateCreated": "2014-10-21",
-  "dateModified": "2026-12-02",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06"
 }
 
   </script><script>

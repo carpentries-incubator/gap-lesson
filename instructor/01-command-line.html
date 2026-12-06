@@ -326,7 +326,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>First session with GAP</h1>
-        <p>Last updated on 2026-11-30 |
+        <p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/carpentries-incubator/gap-lesson/edit/main/episodes/01-command-line.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -423,6 +423,25 @@ that appears on your terminal. To stop logging, you can call
 <code>LogTo</code> without arguments, as in <code>LogTo();</code>, or
 leave GAP. Note that <code>LogTo</code> blanks the file before starting,
 if it already exists!</p>
+<div id="how-to-find-this-file" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="how-to-find-this-file" class="callout-inner">
+<h3 class="callout-title">How to find this file?</h3>
+<div class="callout-content">
+<ul><li>The file <code>gap-intro.log</code> was created in the current
+directory.</li>
+<li>On Linux and macOS this should be the directory from which you have
+started GAP in the terminal. If you have called <code>cd</code> before
+starting GAP, it will your home directory.</li>
+<li>On Windows, GAP starts with setting up its current directory to your
+<code>Documents</code> directory,
+i.e. <code>C:/Users/username/Documents</code>.</li>
+</ul></div>
+</div>
+</div>
 <p>It can be useful to leave some comments in the log file in case you
 return to it in the future. A comment in GAP starts with the symbol
 <code>#</code> and continues to the end of the line. You can enter the
@@ -722,6 +741,27 @@ make this setting permanent):</p>
 <pre class="sourceCode gap" tabindex="0"><code class="sourceCode gap"><span id="cb33-1"><a href="#cb33-1" tabindex="-1" aria-label="code-block-33-1"></a><span class="bu">SetHelpViewer</span>(<span class="st">"browser"</span>)<span class="op">;</span></span></code></pre>
 </div>
 <p>After that, invoke the help again, and see the difference!</p>
+<div id="what-if-this-does-not-work" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="what-if-this-does-not-work" class="callout-inner">
+<h3 class="callout-title">What if this does not work?</h3>
+<div class="callout-content">
+<ul><li>It may happen that <code>SetHelpViewer("browser");</code> does not
+work on some systems</li>
+<li>You can try to specify the browser explicitly, e.g. with
+<code>SetHelpViewer("firefox");</code>
+</li>
+<li>See <code>?SetHelpViewer</code> in GAP for other possible arguments,
+depending on your operating system and additional software
+available</li>
+<li>If nothing helps, call <code>SetHelpViewer("screen");</code> to
+return to the default setting</li>
+</ul></div>
+</div>
+</div>
 <p>Let’s now copy the following input from the first example of the GAP
 Reference manual chapter on groups. It shows how to create permutations,
 and assign values to variables. This is <code>Reference: Groups</code>.
@@ -1117,8 +1157,8 @@ interrupt it.</li>
   "url": "https://carpentries-incubator.github.io/gap-lesson/instructor/01-command-line.html",
   "identifier": "https://carpentries-incubator.github.io/gap-lesson/instructor/01-command-line.html",
   "dateCreated": "2014-10-21",
-  "dateModified": "2026-11-30",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06"
 }
 
   </script><script>

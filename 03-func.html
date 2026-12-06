@@ -326,7 +326,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Functions in GAP</h1>
-        <p>Last updated on 2024-08-28 |
+        <p>Last updated on 2026-12-06 |
 
         <a href="https://github.com/carpentries-incubator/gap-lesson/edit/main/episodes/03-func.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -510,10 +510,42 @@ command.</p>
 <code>AvgOrdOfGroup</code> to calculate the average order of their
 elements in the same GAP session. Our next goal is to make it reusable
 for calculations in future sessions.</p>
-<p>Using a text editor (for example, the one that you may have used for
-previous Software Carpentry lessons), create a text file called
-<code>avgord.g</code> containing the following function code and
-comments (a good chance to practise using them!):</p>
+<div id="setting-up-the-project-directory" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="setting-up-the-project-directory" class="callout-inner">
+<h3 class="callout-title">Setting up the project directory</h3>
+<div class="callout-content">
+<ol style="list-style-type: decimal"><li><p>Using the terminal or the graphical file explorer, in the
+<code>Documents</code> subdirectory in your home directory, create a new
+subdirectory called <code>avgord</code>. Thus, on Linux and macOS this
+should result in the equivalent of
+<code>/Users/username/Documents/avgord</code>, and on Windows the path
+should look like
+<code>C:/Users/username/Documents/avgord"</code>.</p></li>
+<li><p>In GAP, set your current directory to the newly created
+<code>avgord</code>:</p></li>
+</ol><ul><li>on Linux and macOS, call
+<code>ChangeDirectoryCurrent("/Users/username/Documents/avgord");</code>
+(edit the path as necessary; remember to type the full path to your home
+directory instead of <code>~</code>).</li>
+<li>on Windows, call
+<code>ChangeDirectoryCurrent("C:/Users/username/Documents/avgord");</code>
+(edit the path as necessary; remember to use <code>/</code> instead of
+<code>\</code>);</li>
+</ul><ol start="3" style="list-style-type: decimal"><li>Verify that your current directory is set up properly in GAP: call
+<code>DirectoryCurrent();</code> and check that the path in the output
+points to the <code>avgord</code> directory.</li>
+</ol></div>
+</div>
+</div>
+<p>Next, using a text editor (for example, the one that you may have
+used for previous Software Carpentry lessons), create in the
+<code>avgord</code> directory a text file called <code>avgord.g</code>
+containing the following function code and comments (this is a good
+opportunity to try using comments!):</p>
 <div class="codewrapper sourceCode" id="cb17">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -561,7 +593,9 @@ not in any function at line 2 of *stdin*</code></pre>
 </div>
 <p>To be available, it should first be loaded using the function
 <code>Read</code>. Below we assume that the file is in the current
-directory, so no path is needed.</p>
+directory, what we should have ensured previously calling
+<code>ChangeDirectoryCurrent</code>, so no full path to the file is
+needed.</p>
 <div class="codewrapper sourceCode" id="cb22">
 <h3 class="code-label">GAP<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -872,8 +906,8 @@ to your future self and to others.</li>
   "url": "https://carpentries-incubator.github.io/gap-lesson/03-func.html",
   "identifier": "https://carpentries-incubator.github.io/gap-lesson/03-func.html",
   "dateCreated": "2014-10-21",
-  "dateModified": "2024-08-28",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06"
 }
 
   </script><script>
